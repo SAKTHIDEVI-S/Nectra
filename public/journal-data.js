@@ -1,5 +1,57 @@
 import { honeyGuides } from './journal-guides.js';
+import { kitchenGuides } from './journal-kitchen-guides.js';
 const originalArticles = [
+{
+  "slug": "types-of-honey-in-india",
+  "category": "Good to know",
+  "title": "Types of Honey in India: What Do the Names Mean?",
+  "subtitle": "Start with three clues on a honey label: a flower, a place or an added ingredient.",
+  "description": "Start with three clues on a honey label: a flower, a place or an added ingredient.",
+  "date": "December 2, 2026",
+  "dateISO": "2026-12-02",
+  "readTime": "1 minute read",
+  "image": "/assets/journal-flavour-map.png",
+  "imageAlt": "Types of Honey in India: What Do the Names Mean",
+  "product": {
+    "href": "/shop-honey",
+    "name": "Explore the honey collection"
+  },
+  "body": "<h2>Can two names describe the same honey?</h2><p>Coorg and multiflora could both describe one harvest. The first identifies a place and the second a mix of nectar sources. Ginger-infused honey gives you a different clue entirely: read its ingredients to learn what went into the recipe.</p><h2>What did the bees visit?</h2><p>Multiflora means the bees gathered nectar from a mix of flowers. A floral name such as jamun points to a blossom. If you want to know whether a jar contains jamun fruit, turn it around and read the ingredients.</p>\n<h2>Where did the honey come from?</h2><p>A name such as Coorg tells you a place. Ask the producer what was flowering there during the harvest. Two jars from the same district can taste different when the season changes.</p>\n<h2>What went into the jar?</h2><p>For a rose or ginger jar, check how the producer describes the recipe. A flower visited by bees and an ingredient blended into honey are two different stories. Choose a small jar first and taste it on plain curd before trying it in a strongly flavoured dish.</p>"
+},
+{
+  "slug": "how-bees-make-honey",
+  "category": "Good to know",
+  "title": "How Do Bees Make Honey From Nectar?",
+  "subtitle": "Follow a drop of nectar from a flower to a cell in the comb.",
+  "description": "Follow a drop of nectar from a flower to a cell in the comb.",
+  "date": "December 2, 2026",
+  "dateISO": "2026-12-02",
+  "readTime": "1 minute read",
+  "image": "/assets/journal-multiflora-botanical.png",
+  "imageAlt": "How Do Bees Make Honey From Nectar",
+  "product": {
+    "href": "/shop-honey",
+    "name": "Explore the honey collection"
+  },
+  "body": "<h2>A flower offers a drink</h2><p>A foraging honey bee draws up nectar and carries it back in a special honey stomach. Some pollen may hitch a ride on its body. The sweet liquid the bee carries is the starting material for blossom honey.</p>\n<h2>Inside the hive</h2><p>Bees pass nectar between workers and deposit it in wax cells. Enzymes change some of its sugars. As moisture evaporates, helped by air moving through the hive, the liquid thickens.</p>\n<h2>Why the beekeeper looks at the comb</h2><p>Bees seal mature stores with wax. A beekeeper checking a frame looks at how much is capped and can measure moisture before harvest. Next time you taste two honeys side by side, think back to the beginning of that journey: the flowers available to the foragers.</p>"
+},
+{
+  "slug": "best-honey-to-buy-in-india",
+  "category": "Good to know",
+  "title": "Which Honey Should You Buy in India?",
+  "subtitle": "Choose a jar by its ingredients, intended use and price per spoonful.",
+  "description": "Choose a jar by its ingredients, intended use and price per spoonful.",
+  "date": "December 2, 2026",
+  "dateISO": "2026-12-02",
+  "readTime": "1 minute read",
+  "image": "/assets/journal-honey-tasting.png",
+  "imageAlt": "Which Honey Should You Buy in India",
+  "product": {
+    "href": "/shop-honey",
+    "name": "Explore the honey collection"
+  },
+  "body": "<h2>Start with breakfast</h2><p>If you usually eat honey with curd, try the smallest jar of a variety you are curious about. Taste half a spoon with plain curd before adding fruit. A honey you enjoy on its own can taste quite different alongside something tart.</p>\n<h2>Read the back before comparing prices</h2><p>Check the ingredient list, net weight, batch details, date and producer contact. If a floral or regional name caught your eye, ask what it refers to. A darker colour or a higher price alone cannot establish purity.</p>\n<h2>Compare equal quantities</h2><p>Divide the price by the weight in grams and multiply by 100. A 250 g jar at ₹200 works out to ₹80 per 100 g. Use that figure to compare sizes, then consider how quickly your household will finish the jar.</p>"
+},
   {
     slug: 'how-to-store-honey',
     category: 'Jar care',
@@ -208,7 +260,7 @@ const originalArticles = [
     imageAlt: 'Five honey samples showing a range from pale gold to deep amber',
     product: { href: '/shop-honey/multiflora-honey', name: 'See Nectra Multiflora Honey' },
     body: `<p class="article-intro">Honey can be almost clear, pale gold, amber, or deep brown. That shift is one of the first things people notice, and it is also one of the most beautiful parts of a real pantry shelf. A different shade does not make a jar suspicious. It gives you a reason to look a little closer.</p>
-      <h2>Colour begins with the flowers</h2>
+      <h2>Compare the same depth of honey</h2><p>A full jar can look darker than a spoonful held to the light. Put equal amounts in matching clear glasses against white paper in daylight. Note the texture too. Crystals scatter light and can make a sample look paler.</p><h2>Colour begins with the flowers</h2>
       <p>The nectar available to bees helps shape the colour, aroma, and flavour of honey. Some floral sources produce a light gold honey. Others create a deeper amber colour. A jar made from a wider mix of blossoms can look different across seasons or locations because the floral mix itself changes.</p>
       <p>Think of tea leaves. A cup of tea can be pale and delicate or deep and brisk, but colour alone does not tell the whole story. Honey works the same way. It is one clue among many, along with aroma, flavour, source information, and the clarity of the label.</p>
       <h2>What else can affect the look of a jar?</h2>
@@ -231,7 +283,7 @@ const originalArticles = [
     imageAlt: 'Golden honey being poured into banana oat batter for baking',
     product: { href: '/shop-honey/multiflora-honey', name: 'Bake with Multiflora Honey' },
     body: `<p class="article-intro">Honey can replace some sugar in a bake, but it is not a one for one swap in every recipe. It brings sweetness, moisture, and its own flavour. That is why the first experiment is worth doing in a forgiving recipe rather than the cake you promised to bring to someone else.</p>
-      <h2>What changes when you bake with honey?</h2>
+      <h2>Which bake should I try first?</h2><p>Start with a muffin recipe designed for liquid sweetener. Save meringues and creamed sponges for another day because the sugar helps build their structure. Bake one test muffin and check the centre as well as the crust.</p><h2>What changes when you bake with honey?</h2>
       <p>Granulated sugar is dry. Honey is a liquid sweetener. It can make a mixture feel looser, add its own aroma, and help a bake brown sooner in the oven. None of this is a problem. It simply means the recipe needs a little attention.</p>
       <h2>A sensible first test</h2>
       <p>For a recipe that uses one cup of sugar, begin by replacing only half the sugar. Use one third cup honey in place of half a cup sugar, then see how the batter looks. If the recipe contains milk, water, or juice, remove one or two tablespoons of that liquid. This is a starting point, not a law. Every recipe and oven behaves differently.</p>
@@ -272,5 +324,5 @@ const originalArticles = [
 export const journalArticles = [...honeyGuides.map(guide => {
   const original = originalArticles.find(article => article.slug === guide.slug);
   return original ? { ...guide, dateISO: original.dateISO } : guide;
-}), ...originalArticles.filter(article => !honeyGuides.some(guide => guide.slug === article.slug))];
+}), ...kitchenGuides, ...originalArticles.filter(article => !honeyGuides.some(guide => guide.slug === article.slug))];
 export const journalArticleBySlug = slug => journalArticles.find(article => article.slug === slug);
