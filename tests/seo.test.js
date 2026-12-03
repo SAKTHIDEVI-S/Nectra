@@ -30,7 +30,7 @@ test('journal renders search, topic filters, anchored answers and explanatory il
   assert.match(index, /id="journalCategory"/);
   const article = await (await get('/journal/what-is-multiflora-honey')).text();
   assert.match(article, /Find your answer/);
-  assert.match(article, /honey-journey-guide\.svg/);
+  assert.match(article, /journal-drawings\/what-is-multiflora-honey\.svg/);
   assert.match(article, /BreadcrumbList/);
 });
 
@@ -40,6 +40,10 @@ test('all Journal articles have unique slugs, local images and sitemap entries',
   for (const article of journalArticles) {
     assert.ok(sitemap.includes(`/journal/${article.slug}</loc>`));
     await fs.access(new URL(`../public${decodeURIComponent(article.image)}`, import.meta.url));
+    const drawing = `/assets/journal-drawings/${article.slug}.svg`;
+    assert.ok(article.body.includes(drawing), article.slug);
+    await fs.access(new URL(`../public${drawing}`, import.meta.url));
+    assert.ok(article.body.includes('<figcaption>'), article.slug);
     for (const [, href] of article.body.matchAll(/href="(\/[^"#]*)"/g)) {
       assert.equal((await get(href)).status, 200, href);
     }

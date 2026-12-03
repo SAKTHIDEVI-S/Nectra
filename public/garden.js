@@ -17,6 +17,11 @@ products.forEach((p,i)=>{let b=document.createElement('button');b.className='reg
 function select(i){active=i;const p=products[i];[...regions.children].forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-pressed',String(n===i))});$('#selectedJar').innerHTML=jar(p);$('#selectedName').textContent=p.name;$('#selectedRegion').textContent=p.region;$('#selectedNote').textContent=p.note;$('#number').textContent=String(i+1).padStart(2,'0');document.documentElement.dataset.effect=p.effect;document.querySelector('.garden').dataset.activeHoney=p.id;animateGarden(p.id)}
 function show(d){lastFocus=document.activeElement;d.showModal();d.querySelector('.close').focus()}
 const store=mountStore(products,jar);
+const amlaSection=document.createElement('section');
+amlaSection.className='amla-launch';
+amlaSection.setAttribute('aria-labelledby','amla-title');
+amlaSection.innerHTML=`<div class="amla-launch-inner"><div class="amla-launch-copy"><p class="amla-eyebrow">A NEW LITTLE TRADITION</p><h2 id="amla-title">Meet Honey Amla.</h2><p>Tangy amla and the mellow sweetness of honey, together in one jar.</p><p class="amla-price">1 kg <span>·</span> ₹499</p><a class="amla-order" href="https://wa.me/919360464594?text=${encodeURIComponent('Hello Nectra, I would like to order Honey Amla, 1 kg for ₹499. Please confirm availability and delivery.')}">Ask for this jar <span aria-hidden="true">↗</span></a><small>We confirm availability and delivery on WhatsApp. Not suitable for children under one year.</small></div><div class="amla-launch-image"><img src="/assets/honey-amla-launch.webp" alt="Nectra Honey Amla jar" loading="lazy" decoding="async"></div></div>`;
+document.querySelector('#collection').after(amlaSection);
 function openProduct(i){store.openProduct(i)}
 $('#view').onclick=()=>openProduct(active);$('#browse').onclick=()=>show($('#catalogue'));
 products.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=jar(p)+`<span>${p.name}</span>`;b.onclick=()=>{$('#catalogue').close();select(i);openProduct(i)};$('#jarList').append(b)});
