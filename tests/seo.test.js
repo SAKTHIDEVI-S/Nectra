@@ -50,6 +50,23 @@ test('all Journal articles have unique slugs, local images and sitemap entries',
   }
 });
 
+test('each Journal feature has an original cover on the index and its individual page', async () => {
+  const index = await (await get('/journal')).text();
+  const covers = new Set();
+  for (const article of journalArticles) {
+    assert.equal(article.image, `/assets/journal-covers/${article.slug}.svg`);
+    const artwork = await fs.readFile(new URL(`../public${article.image}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(artwork, /<image\b/);
+    covers.add(artwork.replace(/<title>.*?<\/title>/, ''));
+    const source = `src="${article.image}"`;
+    assert.ok(index.includes(source), article.slug);
+    assert.ok((await (await get('/journal/' + article.slug)).text()).includes(source), article.slug);
+    assert.ok(article.imageAlt.length > 20);
+    assert.ok(article.body.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length >= 600, article.slug);
+  }
+  assert.equal(covers.size, journalArticles.length);
+});
+
 test('Multiflora search copy is specific and product catalogue stays in sync', async () => {
   const html = await (await get('/shop-honey/multiflora-honey')).text();
   assert.match(html, /Multiflora Honey 250 g, 500 g &amp; 1 kg/);

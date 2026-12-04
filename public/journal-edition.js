@@ -1,3 +1,4 @@
+import { features } from './journal-features.js';
 // Editorial copy and original field drawings, December 2026.
 const sources = {
   "eu": [
@@ -600,9 +601,14 @@ const notes = {
 export function revisedArticle(article) {
   const {slug} = article;
   const {title, lead, sections, figure, sources: references} = notes[slug];
-  const section = ([heading, copy]) => '<h2>' + heading + '</h2><p>' + copy + '</p>';
+  const feature = features[slug];
+  const section = ([heading, ...paragraphs]) => '<h2>' + heading + '</h2>' + paragraphs.map(copy => '<p>' + copy + '</p>').join('');
   const drawing = '<figure class="guide-diagram"><img width="660" height="154" loading="lazy" src="/assets/journal-drawings/' + slug + '.svg" alt="' + figure + '"><figcaption>Nectra field drawing · ' + figure + '</figcaption></figure>';
   const referenceLinks = references.map(key => '<a href="' + sources[key][1] + '">' + sources[key][0] + '</a>').join('<br>');
-  const body = section(sections[0]) + drawing + sections.slice(1).map(section).join('') + '<aside class="article-sources"><strong>Further reading</strong><p>' + referenceLinks + '</p></aside>';
-  return {...article, title, subtitle: lead, description: lead, body, modifiedISO: '2026-12-03', readTime: '2 minute read'};
+  const chapters = sections.map((part, i) => section(part) + (i === 0 ? drawing : '') + section(feature.chapters[i])).join('');
+  const [caseTitle, caseText, decisions] = feature.caseStudy;
+  const caseStudy = section([caseTitle, caseText]) + '<ul>' + decisions.map(text => '<li>' + text + '</li>').join('') + '</ul>';
+  const body = chapters + caseStudy + '<aside class="article-sources"><strong>Further reading</strong><p>' + referenceLinks + '</p></aside>';
+  const words = (lead + ' ' + chapters + caseStudy).replace(/<[^>]+>/g,' ').trim().split(/\s+/).length;
+  return {...article, title, subtitle: lead, description: lead, image: '/assets/journal-covers/' + slug + '.svg', imageAlt: feature.alt, body, modifiedISO: '2026-12-04', readTime: Math.ceil(words / 200) + ' minute read'};
 }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500" fill="none">
+  <defs>
+    <pattern id="stitch" width="54" height="54" patternUnits="userSpaceOnUse">
+      <g stroke="#8e723f" stroke-width=".9" opacity=".38">
+        <path d="M27 5c5 0 7 6 3 10L15 30c-4 4-10 2-10-3s6-7 10-3l15 15c4 4 2 10-3 10s-7-6-3-10l15-15c4-4 10-2 10 3s-6 7-10 3L24 15c-4-4-2-10 3-10Z"/>
+      </g>
+      <g fill="#a68342" opacity=".55"><circle cx="27" cy="27" r="1.4"/><circle cx="0" cy="0" r="1.5"/></g>
+    </pattern>
+    <linearGradient id="wash" x2=".9" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ebdfbc"/><stop offset=".6" stop-color="#d4dfc3"/><stop offset="1" stop-color="#a9c1a3"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#fff7de"/><stop offset="1" stop-color="#eee5c9"/></radialGradient>
+    <path id="arch" d="M117 461V185q0-52 47-68 10-40 65-46 37-6 91-48 54 42 91 48 55 6 65 46 47 16 47 68v276Z"/>
+  </defs>
+  <path fill="url(#wash)" d="M0 0h640v500H0z"/><path fill="url(#stitch)" d="M0 0h640v500H0z"/>
+  <use href="#arch" fill="url(#light)" stroke="#99763b" stroke-width="2"/>
+  <use href="#arch" transform="translate(9.6 8) scale(.97)" stroke="#b49a63" stroke-width="1"/>
+  <path d="M0 462h640m-640 6h640" stroke="#91733d" opacity=".55"/>
+</svg>
